@@ -21,7 +21,7 @@
 
 ## 桌面版实拍
 
-下面三张是在 Windows 上运行**桌面完整版**时截取的窗口。截图使用演示词表，不含个人学习记录。GitHub 可下载的是公开版，界面更精简。
+桌面版实拍（演示词表）。GitHub 下载包为精简公开版。
 
 <p align="center"><img src="docs/desktop-home.jpg" alt="桌面完整版实拍：选课、学习进度与小窗刷词入口" width="760"></p>
 
@@ -29,12 +29,6 @@
   <img src="docs/desktop-strip.jpg" alt="桌面完整版实拍：背诵小条显示英文和中文释义" width="314">
   <img src="docs/desktop-recall.jpg" alt="桌面完整版实拍：揭晓释义后选择认识或不认识" width="312">
 </p>
-
-<details>
-<summary>查看 GitHub 下载版界面</summary>
-<br>
-<img src="docs/home.png" alt="GitHub 公开版首页：学习进度、模式切换和导入入口" width="760">
-</details>
 
 ## 快速开始
 
