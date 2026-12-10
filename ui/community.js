@@ -17,11 +17,105 @@ function persist(){
   saving=saving.catch(()=>{}).then(()=>api('/api/state',snapshot)).catch(e=>status('没有保存成功：'+e));
   return saving;
 }
+
+function lessonGroups(){
+  const groups=new Map();
+  for(const w of words){
+    const part=Math.max(1,Number(w.part)||1);
+    const bands=['A–C','D–F','G–J','K–O','P–S','T–Z'];
+    const first=(w.word||'a')[0].toUpperCase();
+    const lesson=part===3?(bands.find(range=>first.length===1&&first>=range[0]&&first<=range[2])||'其他'):(Number(w.lesson)||'未分组');
+    const key=JSON.stringify([part,lesson]);
+    if(!groups.has(key))groups.set(key,{label:'Part '+part+' · '+(part===3||lesson==='未分组'?lesson:'Lesson '+lesson),words:[]});
+    groups.get(key).words.push(w);
+  }
+  return groups;
+}
+function labelElement(tag,text){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  return element;
+}
+let menuLesson, lessonTrigger;
+function closeLessonMenu(){ $('lesson-menu').hidden=true;menuLesson=null; }
+function showLessonWords(lesson,trigger){
+  closeLessonMenu();
+  const d=$('lesson-dialog');
+  $('lesson-title').textContent=lesson.label;
+  $('lesson-size').textContent=lesson.words.length+' 个单词';
+  const rows=lesson.words.map(w=>{
+    const row=document.createElement('tr');
+    const en=labelElement('th',w.word);en.scope='row';en.lang='en';
+    row.append(en,labelElement('td',w.meaning||'未填写中文释义'));
+    return row;
+  });
+  $('lesson-words').replaceChildren(...rows);
+  lessonTrigger=trigger;
+  d.showModal();
+  $('lesson-scroll').scrollTop=0;
+  $('lesson-close').focus();
+}
+function lessonBar(label,n,total){
+  const wrap=document.createElement('div');wrap.className='lesson-meter';
+  const caption=labelElement('span',label+' '+n+' / '+total);
+  const bar=document.createElement('progress');
+  bar.max=total;bar.value=n;bar.setAttribute('aria-label',label);
+  wrap.append(caption,bar);
+  return wrap;
+}
+function renderLessons(){
+  closeLessonMenu();
+  const container=$('lesson-grid');
+  container.replaceChildren();
+  for(const lesson of lessonGroups().values()){
+    const card=document.createElement('article');
+    card.className='lesson-card';card.tabIndex=0;
+    card.setAttribute('aria-label',lesson.label);
+    const total=lesson.words.length;
+    const known=lesson.words.filter(w=>state.recognition?.[w.id]===true).length;
+    const familiar=lesson.words.filter(w=>state.familiar?.[w.id]===true).length;
+    const title=labelElement('h3',lesson.label);
+    const open=labelElement('button','查看词表');
+    open.type='button';open.className='lesson-open';
+    open.onclick=()=>showLessonWords(lesson,open);
+    open.ondblclick=e=>e.stopPropagation();
+    card.append(title,lessonBar('认识',known,total),lessonBar('熟悉',familiar,total),open);
+    card.ondblclick=()=>showLessonWords(lesson,card);
+    function context(x,y){
+      const menu=$('lesson-menu');
+      menuLesson={lesson,trigger:card};
+      menu.hidden=false;
+      const bounds=menu.getBoundingClientRect();
+      menu.style.left=Math.max(0,Math.min(x,innerWidth-bounds.width))+'px';
+      menu.style.top=Math.max(0,Math.min(y,innerHeight-bounds.height))+'px';
+      $('lesson-menu-open').focus();
+    }
+    card.oncontextmenu=e=>{e.preventDefault();context(e.clientX,e.clientY);};
+    card.onkeydown=e=>{
+      if(e.target!==card)return;
+      if(e.key==='Enter'){e.preventDefault();showLessonWords(lesson,card);}
+      if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){
+        e.preventDefault();
+        const pos=card.getBoundingClientRect();context(pos.left,pos.top);
+      }
+    };
+    container.append(card);
+  }
+}
+$('lesson-menu-open').onclick=()=>{if(menuLesson)showLessonWords(menuLesson.lesson,menuLesson.trigger);};
+$('lesson-close').onclick=()=>$('lesson-dialog').close();
+$('lesson-dialog').onclose=()=>lessonTrigger?.focus();
+document.addEventListener('pointerdown',e=>{if(!$('lesson-menu').contains(e.target))closeLessonMenu();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menuLesson){const card=menuLesson.trigger;closeLessonMenu();card.focus();}
+});
+
 function home(){
   show('card',false);show('home',true);
   const studied=words.filter(w=>records()[w.id]);
   $('total').textContent=words.length;$('learned').textContent=studied.length;
   $('due').textContent=studied.filter(w=>records()[w.id].due<=round).length;
+  renderLessons();
   $('recite').setAttribute('aria-pressed',mode==='recite');
   $('recall').setAttribute('aria-pressed',mode==='recall');
   $('mode-detail').textContent=mode==='recite'?'直接看中英文，翻到下一张就记录。':'先想意思，再按 ↓ 揭晓并自评。';
@@ -66,13 +160,21 @@ async function render(){
 function mark(known){
   if(finished||!word()) return;
   const id=word().id, previous=records()[id];
+  let changed=false;
+  if(mode==='recite'&&(layout==='strip'||layout==='expand')&&state.familiar?.[id]!==true){
+    (state.familiar??={})[id]=true;changed=true;
+  }
+  if(mode==='recall'&&state.recognition?.[id]!==known){
+    (state.recognition??={})[id]=known;changed=true;
+  }
   if(!previous||previous.last!==round){
     const step=known?Math.min(intervals.length-1,(previous?.step??-1)+1):0;
     records()[id]={first:previous?.first??round,last:round,due:round+intervals[step],step};
-    persist();
+    changed=true;
   } else if(!known && previous.due>round+1){
-    previous.due=round+1;previous.step=0;persist();
+    previous.due=round+1;previous.step=0;changed=true;
   }
+  if(changed)persist();
   if(index+1<queue.length) index++;else finished=true;
   revealed=false;
   return render();
