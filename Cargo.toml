@@ -1,0 +1,29 @@
+[package]
+name = "wordpage-desktop"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-ico"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+percent-encoding = "2"
+base64 = "0.22"
+url = "2"
+calamine = "0.32"
+rust_xlsxwriter = "0.92"
+
+[profile.release]
+lto = "thin"
+strip = true
+panic = "abort"
+
+

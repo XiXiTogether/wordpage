@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>词页</title><link rel="stylesheet" href="community.css"><script src="community.js" defer></script></head>
+<body>
+<main id="home">
+  <header><div class="brand">词页</div><span class="tag">Windows 桌面版</span></header>
+  <div class="intro"><h1>学习进度</h1><p>每次打开算新一轮，到期旧词先复习。</p></div>
+  <section class="summary" aria-label="学习进度"><div><strong id="total">–</strong><span>词库</span></div><div><strong id="learned">–</strong><span>已学</span></div><div><strong id="due">–</strong><span>待复习</span></div></section>
+  <section class="practice panel">
+    <div><h2>下一轮</h2><p id="mode-detail"></p></div>
+    <div class="seg" aria-label="学习模式"><button id="recite" aria-pressed="true">背诵</button><button id="recall" aria-pressed="false">回想</button></div>
+    <label class="quota">每轮新词 <input id="quota" type="number" min="1" max="500" value="100"></label>
+    <div class="starts"><button id="start" class="primary">开始学习</button><button id="start-mini">小窗刷词</button></div>
+  </section>
+  <footer><div><button id="template">下载词表模板</button><button id="import-button">导入 Excel</button><input id="import" type="file" accept=".xlsx" hidden></div><p id="feedback" aria-live="polite">内置少量演示词，可导入自己的词表。</p></footer>
+</main>
+<section id="card" aria-label="学习卡片" hidden>
+  <div class="card-head"><button id="expand" aria-label="展开小窗" title="展开小窗"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path id="expand-path"/></svg></button><strong id="word" lang="en"></strong><div class="nav"><button id="prev" aria-label="上一词">‹</button><span id="count"></span><button id="next" aria-label="下一词">›</button></div></div>
+  <div class="card-body"><div id="meaning"></div><div id="sentence" hidden><p id="en" lang="en"></p><p id="zh"></p></div></div>
+  <div class="tools"><button id="reveal">显示中文 <kbd>↓</kbd></button><button id="miss">不认识 <kbd>1</kbd></button><button id="know">认识 <kbd>2</kbd></button><button id="back" class="quiet">返回首页</button></div>
+</section>
+</body>
+</html>
