@@ -33,6 +33,8 @@
 
 ## 运行与构建
 
+[下载 Windows x64 版](https://github.com/XiXiTogether/wordpage/releases/latest/download/WordPage-Windows-x64.zip)。解压后打开 `WordPage-Windows-x64.exe`。
+
 桌面程序面向 Windows x64，使用 Rust、Tauri 和 WebView2。源码构建步骤见 [BUILD.md](BUILD.md)。
 
 ## 词库来源
