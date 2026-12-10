@@ -19,23 +19,32 @@
   · <a href="#词库来源">词库来源</a>
 </p>
 
+## 桌面版实拍
+
+下面三张是在 Windows 上运行**桌面完整版**时截取的窗口。截图使用演示词表，不含个人学习记录。GitHub 可下载的是公开版，界面更精简。
+
+<p align="center"><img src="docs/desktop-home.jpg" alt="桌面完整版实拍：选课、学习进度与小窗刷词入口" width="760"></p>
+
+<p align="center">
+  <img src="docs/desktop-strip.jpg" alt="桌面完整版实拍：背诵小条显示英文和中文释义" width="314">
+  <img src="docs/desktop-recall.jpg" alt="桌面完整版实拍：揭晓释义后选择认识或不认识" width="312">
+</p>
+
+<details>
+<summary>查看 GitHub 下载版界面</summary>
+<br>
+<img src="docs/home.png" alt="GitHub 公开版首页：学习进度、模式切换和导入入口" width="760">
+</details>
+
 ## 快速开始
 
 下载 ZIP，解压后打开 `WordPage-Windows-x64.exe`。在首页选「背诵」或「回想」，点「小窗刷词」就能开始。不用登录，学习进度保存在本机。
-
-**以下三张截图为 GitHub 可下载的公开版，使用演示词表；不是桌面完整版的界面。**
-
-<p align="center"><img src="docs/home.png" alt="词页首页：学习进度、模式切换与每轮新词设置" width="760"></p>
 
 ## 怎么背
 
 **先用「背诵」过一遍。** 小条直接显示英文和中文；点下一词就记录进度。不必在工作窗口和背词软件之间反复切换。
 
-<p align="center"><img src="docs/strip.png" alt="背诵小条：英文、中文释义与翻词按钮" width="410"></p>
-
 **再用「回想」测自己记没记住。** 先看英文，在脑子里想词义，再按 <kbd>↓</kbd> 揭晓中文，选「认识」或「不认识」。带例句的词，展开后可以连同句子一起看。
-
-<p align="center"><img src="docs/recall.png" alt="回想小窗：揭晓词义后显示双语例句和认识、不认识按钮" width="450"></p>
 
 **旧词先复习，新词按配额学。** 每次从托盘退出词页、再启动，算新一轮。到期旧词排在新词前；选「不认识」的词，下一轮会再出现。每轮新词数可以在首页调整。
 
