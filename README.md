@@ -39,7 +39,7 @@
 
 ## 词库来源
 
-词页最初使用 [ilom666/kaoyan-words](https://github.com/ilom666/kaoyan-words) 对刘晓艳 27 版《你还在背单词吗？》的非官方 OCR 整理。仓库内提供独立编写的演示词表，书籍与原词库不随源码分发。
+词页最初使用 [ilom666/kaoyan-words](https://github.com/ilom666/kaoyan-words) 对刘晓艳 27 版《你还在背单词吗？》的非官方 OCR 整理。可在应用内下载 Excel 模板，填入自己的词表后导入。
 
 ## 开源协议
 
